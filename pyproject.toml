@@ -1,13 +1,21 @@
+# Cloudflare pywrangler 는 이 파일의 의존성만 읽는다.
+# requirements.txt 가 있으면 배포가 바로 멈춘다.
 [project]
 name = "hansang-food"
 version = "0.1.0"
 requires-python = ">=3.13"
 dependencies = [
-    "fastapi[standard]",
+    # Workers 는 fastapi[standard] 의 uvloop 를 설치하지 못한다.
+    "fastapi",
+    "pydantic-settings",
+    "python-multipart",
 ]
 
 [dependency-groups]
 dev = [
+    # 로컬 fastapi dev 와 pytest 에 쓴다.
+    "fastapi[standard]",
+    "pytest",
     "workers-py",
     "workers-runtime-sdk",
 ]

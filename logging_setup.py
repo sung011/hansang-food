@@ -37,8 +37,6 @@ def _file_handler(path: Path, level: int) -> RotatingFileHandler:
 
 def setup_logging() -> None:
     """서버가 켜질 때 로그 폴더와 로그 파일 연결을 준비한다. 이미 준비됐으면 다시 하지 않는다."""
-    settings.log_dir.mkdir(parents=True, exist_ok=True)
-
     root = logging.getLogger(APP_LOGGER)
     if root.handlers:
         return
@@ -49,15 +47,20 @@ def setup_logging() -> None:
     console = logging.StreamHandler()
     console.setLevel(logging.INFO)
     console.setFormatter(logging.Formatter(_LOG_FORMAT, datefmt=_DATE_FORMAT))
-
     root.addHandler(console)
-    root.addHandler(_file_handler(settings.log_dir / "app.log", logging.INFO))
-    root.addHandler(_file_handler(settings.log_dir / "error.log", logging.ERROR))
 
-    validation = logging.getLogger(VALIDATION_LOGGER)
-    validation.setLevel(logging.WARNING)
-    validation.propagate = True
-    validation.addHandler(_file_handler(settings.log_dir / "validation.log", logging.WARNING))
+    # 로컬 서버는 파일에 남긴다. 파일에 쓸 수 없으면 화면 로그만 쓴다.
+    try:
+        settings.log_dir.mkdir(parents=True, exist_ok=True)
+        root.addHandler(_file_handler(settings.log_dir / "app.log", logging.INFO))
+        root.addHandler(_file_handler(settings.log_dir / "error.log", logging.ERROR))
+
+        validation = logging.getLogger(VALIDATION_LOGGER)
+        validation.setLevel(logging.WARNING)
+        validation.propagate = True
+        validation.addHandler(_file_handler(settings.log_dir / "validation.log", logging.WARNING))
+    except OSError:
+        pass
 
     error = logging.getLogger(ERROR_LOGGER)
     error.setLevel(logging.ERROR)

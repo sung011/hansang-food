@@ -1,0 +1,7 @@
+{
+  // Cloudflare Python Worker 설정. pywrangler deploy 가 이 파일을 읽는다.
+  "name": "hansang-food",
+  "main": "main.py",
+  "compatibility_date": "2026-12-31",
+  "compatibility_flags": ["python_workers"]
+}

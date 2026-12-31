@@ -13,6 +13,8 @@
 ```
 hansang-food/
   main.py                 서버 시작. 라우터를 여기에 연결한다
+  pyproject.toml          배포 패키지 목록. requirements.txt 는 두지 않는다
+  wrangler.jsonc          Cloudflare Python Worker 설정
   config.py               앱 설정 (.env)
   logging_setup.py        로그 파일 설정
   exception_handlers.py   입력·HTTP·서버 오류 응답과 로그
@@ -155,6 +157,14 @@ router 함수는 얇게 유지한다. DB 세션과 스키마 객체를 service�
 - 응답에는 퍼센트와 Q단계를 넣지 않는다.
 - 숟가락이 없으면 `spoon_found`는 false이고, `spoon_message`에 `숟가락이 없습니다. 숟가락이 있어야 합니다.`를 넣는다. 이때 `bowls`, `totals`, 결과 사진 주소는 응답에 넣지 않는다.
 - 식판 추론용 HTML 화면은 두지 않는다.
+
+**Cloudflare 배포 설정**
+
+- `requirements.txt`는 두지 않는다. `pywrangler`는 그 파일이 있으면 배포를 멈춘다.
+- 실행 패키지는 `pyproject.toml`의 `fastapi`, `pydantic-settings`, `python-multipart`다. `fastapi[standard]`는 개발용이다.
+- `wrangler.jsonc`는 `main.py`와 `python_workers`를 가리킨다.
+- `main.py`는 `workers` 모듈이 있을 때만 `Default = asgi.entrypoint(app)`를 만든다. 로컬 서버는 그 모듈이 없어도 켜진다.
+- 이 설정은 배포 명령의 설정 오류를 막는다. 식판 추론은 Workers에서 실행하지 않는다.
 
 **오류 로그**
 

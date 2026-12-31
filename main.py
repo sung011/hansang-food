@@ -62,3 +62,12 @@ app.add_exception_handler(Exception, unhandled_exception_handler)  # 그 외 예
 
 # tray: 식판 사진 추론 API. 앞에 /tray 를 붙이고, /docs 에서는 tray 묶음으로 보여 준다.
 app.include_router(tray.router, prefix="/tray", tags=["tray"])
+
+# Cloudflare Python Workers 에서만 workers 모듈이 있다.
+# 로컬 fastapi dev 에는 이 모듈이 없어서 건너뛴다.
+try:
+    from workers import asgi
+except ImportError:
+    pass
+else:
+    Default = asgi.entrypoint(app)
