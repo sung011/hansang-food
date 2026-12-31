@@ -20,6 +20,8 @@ def test_pyproject_has_worker_dependencies() -> None:
     project_block = text.split("[dependency-groups]", 1)[0]
     assert '"fastapi[standard]"' not in project_block
     assert '"fastapi[standard]"' in text
+    assert "[tool.setuptools]" in text
+    assert "packages = []" in text
 
 
 def test_wrangler_marks_python_worker() -> None:

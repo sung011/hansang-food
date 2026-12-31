@@ -22,8 +22,8 @@
     <li>무엇을 받는지: 없습니다. <code>pywrangler</code>가 이 파일을 읽습니다.</li>
     <li>무엇을 하는지: 실행용으로 <code>fastapi</code>, <code>pydantic-settings</code>, <code>python-multipart</code>를 적고, 개발용으로 <code>fastapi[standard]</code>, <code>pytest</code>, <code>workers-py</code>를 적습니다.</li>
     <li>무엇을 돌려주는지: 없습니다. 배포 도구가 패키지를 설치할 때 씁니다.</li>
-    <li>하지 않는 일: <code>requirements.txt</code>를 쓰지 않습니다. 그 파일이 있으면 배포가 <code>Delete the file to continue</code>로 멈춥니다.</li>
-    <li>헷갈리기 쉬운 점: <code>fastapi[standard]</code>는 로컬 <code>fastapi dev</code>용입니다. Workers 실행 목록에 넣으면 <code>uvloop</code> 때문에 패키지 설치가 실패합니다.</li>
+    <li>하지 않는 일: <code>requirements.txt</code>를 쓰지 않습니다. 그 파일이 있으면 배포가 <code>Delete the file to continue</code>로 멈춥니다. 저장소 폴더를 파이썬 패키지로 묶지도 않습니다.</li>
+    <li>헷갈리기 쉬운 점: Cloudflare는 빌드 전에 <code>pip install .</code>을 실행합니다. <code>packages = []</code>가 없으면 <code>routers</code>, <code>class</code> 같은 폴더가 여러 개라서 wheel 만들기가 실패합니다. <code>fastapi[standard]</code>는 로컬 <code>fastapi dev</code>용입니다. Workers 실행 목록에 넣으면 <code>uvloop</code> 때문에 패키지 설치가 실패합니다.</li>
   </ul>
 
   <h2>wrangler.jsonc</h2>

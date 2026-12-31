@@ -1,5 +1,9 @@
 # Cloudflare pywrangler 는 이 파일의 의존성만 읽는다.
 # requirements.txt 가 있으면 배포가 바로 멈춘다.
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "hansang-food"
 version = "0.1.0"
@@ -19,3 +23,9 @@ dev = [
     "workers-py",
     "workers-runtime-sdk",
 ]
+
+# Cloudflare 는 pip install . 로 이 저장소를 설치한다.
+# 앱 폴더를 패키지로 묶지 않고, 위에 적은 의존성만 설치한다.
+[tool.setuptools]
+packages = []
+py-modules = []

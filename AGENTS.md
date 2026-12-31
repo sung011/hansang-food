@@ -162,6 +162,7 @@ router 함수는 얇게 유지한다. DB 세션과 스키마 객체를 service�
 
 - `requirements.txt`는 두지 않는다. `pywrangler`는 그 파일이 있으면 배포를 멈춘다.
 - 실행 패키지는 `pyproject.toml`의 `fastapi`, `pydantic-settings`, `python-multipart`다. `fastapi[standard]`는 개발용이다.
+- `pyproject.toml`의 `[tool.setuptools] packages = []`는 Cloudflare의 `pip install .`이 앱 폴더를 패키지로 묶지 않게 한다.
 - `wrangler.jsonc`는 `main.py`와 `python_workers`를 가리킨다.
 - `main.py`는 `workers` 모듈이 있을 때만 `Default = asgi.entrypoint(app)`를 만든다. 로컬 서버는 그 모듈이 없어도 켜진다.
 - 이 설정은 배포 명령의 설정 오류를 막는다. 식판 추론은 Workers에서 실행하지 않는다.
